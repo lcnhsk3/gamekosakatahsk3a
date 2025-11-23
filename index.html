@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HSK 3A Vocabulary Game by LCN Palembang</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: SimSun, serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin: 20px auto;
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .identity-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-family: SimSun, serif;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: SimSun, serif;
+            transition: all 0.3s;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+            max-width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .menu-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 30px 20px;
+            font-size: 28px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-family: SimSun, serif;
+            transition: all 0.3s;
+        }
+
+        .menu-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .mode-selection {
+            margin-top: 30px;
+        }
+
+        .mode-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 20px;
+            font-size: 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: SimSun, serif;
+            margin: 10px;
+            width: calc(100% - 20px);
+            transition: all 0.3s;
+        }
+
+        .mode-btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+
+        .quiz-container {
+            margin-top: 30px;
+        }
+
+        .question {
+            font-size: 40px;
+            text-align: center;
+            margin: 30px 0;
+            color: #333;
+            min-height: 60px;
+        }
+
+        .timer {
+            font-size: 32px;
+            text-align: center;
+            color: #e74c3c;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .option-btn {
+            background: #f0f0f0;
+            border: 3px solid #ddd;
+            padding: 20px;
+            font-size: 32px;
+            font-family: SimSun, serif;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .option-btn:hover {
+            background: #e0e0e0;
+            transform: scale(1.02);
+        }
+
+        .option-btn.correct {
+            background: #4CAF50;
+            color: white;
+            border-color: #4CAF50;
+        }
+
+        .option-btn.incorrect {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        .examples {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .example-item {
+            margin: 15px 0;
+            font-size: 22px;
+            line-height: 1.6;
+        }
+
+        .score {
+            text-align: center;
+            font-size: 28px;
+            margin: 20px 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            background: #95a5a6;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: SimSun, serif;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #7f8c8d;
+        }
+
+        .progress {
+            text-align: center;
+            font-size: 24px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .player-info {
+            text-align: center;
+            font-size: 24px;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .next-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: SimSun, serif;
+            margin: 20px auto;
+            display: block;
+            transition: all 0.3s;
+        }
+
+        .next-btn:hover {
+            background: #2980b9;
+        }
+
+        .final-score {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .final-score h2 {
+            color: #667eea;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .final-score p {
+            font-size: 28px;
+            color: #333;
+            margin: 10px 0;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="container">
+   <div id="identityScreen">
+    <h1>HSK 3A 词汇游戏</h1>
+    <div class="subtitle">
+     by LCN Palembang - 08994477998
+    </div>
+    <div class="identity-form">
+     <div class="form-group"><label for="playerName">Nama Lengkap:</label> <input type="text" id="playerName" placeholder="Masukkan nama Anda" required>
+     </div>
+     <div class="form-group"><label for="playerEmail">Email:</label> <input type="email" id="playerEmail" placeholder="Masukkan email Anda" required>
+     </div><button class="btn" onclick="startGame()">Mulai Game</button>
+    </div>
+   </div>
+   <div id="chapterScreen" class="hidden">
+    <h1>LATIHAN KOSAKATA HSK 3A</h1>
+    <div class="subtitle">
+     by LCN Palembang - 08994477998
+    </div>
+    <div class="player-info" id="playerInfo"></div>
+    <h2 style="text-align: center; color: #667eea; font-size: 32px; margin: 20px 0;">Pilih BAB</h2>
+    <div class="menu-grid"><button class="menu-btn" onclick="selectChapter(1)">BAB 01</button> <button class="menu-btn" onclick="selectChapter(2)">BAB 02</button> <button class="menu-btn" onclick="selectChapter(3)">BAB 03</button> <button class="menu-btn" onclick="selectChapter(4)">BAB 04</button> <button class="menu-btn" onclick="selectChapter(5)">BAB 05</button> <button class="menu-btn" onclick="selectChapter(6)">BAB 06</button> <button class="menu-btn" onclick="selectChapter(7)">BAB 07</button> <button class="menu-btn" onclick="selectChapter(8)">BAB 08</button> <button class="menu-btn" onclick="selectChapter(9)">BAB 09</button> <button class="menu-btn" onclick="selectChapter(10)">BAB 10</button>
+    </div>
+   </div>
+   <div id="modeScreen" class="hidden">
+    <h1>LATIHAN KOSAKATA HSK 3A</h1>
+    <div class="subtitle">
+     by LCN Palembang - 08994477998
+    </div>
+    <div class="player-info" id="playerInfo2"></div>
+    <h2 style="text-align: center; color: #667eea; font-size: 32px; margin: 20px 0;">Pilih Mode</h2>
+    <div class="mode-selection"><button class="mode-btn" onclick="selectMode('id-zh')">Indonesia → Hanzi</button> <button class="mode-btn" onclick="selectMode('zh-id')">Hanzi → Indonesia</button> <button class="mode-btn" onclick="selectMode('fill')">Melengkapi Kosakata</button>
+    </div><button class="back-btn" onclick="backToChapters()">← Kembali</button>
+   </div>
+   <div id="quizScreen" class="hidden">
+    <h1 style="font-size: 36px; margin-bottom: 5px;">LATIHAN KOSAKATA HSK 3A</h1>
+    <div class="subtitle" style="margin-bottom: 15px;">
+     by LCN Palembang - 08994477998
+    </div>
+    <div class="player-info" id="playerInfo3"></div>
+    <div class="progress" id="progress"></div>
+    <div class="score" id="score"></div>
+    <div class="timer" id="timer"></div>
+    <div class="question" id="question"></div>
+    <div class="options-grid" id="options"></div>
+    <div id="examples" class="examples hidden"></div><button id="nextBtn" class="next-btn hidden" onclick="nextQuestion()">Soal Berikutnya →</button> <button class="back-btn" onclick="backToModes()">← Kembali ke Menu</button>
+   </div>
+   <div id="resultScreen" class="hidden">
+    <h1>LATIHAN KOSAKATA HSK 3A</h1>
+    <div class="subtitle">
+     by LCN Palembang - 08994477998
+    </div>
+    <div class="final-score">
+     <h2>Hasil Kuis</h2>
+     <div class="player-info" id="playerInfo4"></div>
+     <p id="finalScore"></p>
+     <p id="finalPercentage"></p>
+     <p style="font-size: 20px; color: #666; margin-top: 20px;">Hasil telah dikirim ke email!</p>
+    </div><button class="btn" onclick="backToChapters()">Kembali ke Menu BAB</button>
+   </div>
+  </div>
+  <script>
+        const vocabulary = {
+            1: [
+                {hanzi: "周末", pinyin: "zhōumò", indo: "akhir pekan", examples: ["我周末喜欢看电影。(Wǒ zhōumò xǐhuan kàn diànyǐng.) - Saya suka menonton film di akhir pekan.", "你周末有时间吗？(Nǐ zhōumò yǒu shíjiān ma?) - Apakah kamu punya waktu di akhir pekan?"]},
+                {hanzi: "打算", pinyin: "dǎsuàn", indo: "berencana", examples: ["我打算去中国学习。(Wǒ dǎsuàn qù Zhōngguó xuéxí.) - Saya berencana pergi ke China untuk belajar.", "你打算什么时候结婚？(Nǐ dǎsuàn shénme shíhou jiéhūn?) - Kapan kamu berencana menikah?"]},
+                {hanzi: "啊", pinyin: "ā", indo: "akhiran 'ya'", examples: ["真好吃啊！(Zhēn hǎochī a!) - Enak sekali ya!", "你来了啊！(Nǐ lái le a!) - Kamu datang ya!"]},
+                {hanzi: "跟", pinyin: "gēn", indo: "dengan/ikut", examples: ["我跟朋友一起去。(Wǒ gēn péngyou yìqǐ qù.) - Saya pergi dengan teman.", "他跟我说了这件事。(Tā gēn wǒ shuō le zhè jiàn shì.) - Dia memberitahu saya tentang hal ini."]},
+                {hanzi: "小刚", pinyin: "xiǎo gāng", indo: "nama orang", examples: ["小刚是我的同学。(Xiǎo Gāng shì wǒ de tóngxué.) - Xiao Gang adalah teman sekelas saya.", "小刚很聪明。(Xiǎo Gāng hěn cōngmíng.) - Xiao Gang sangat pintar."]},
+                {hanzi: "一直", pinyin: "yīzhí", indo: "terus/selalu", examples: ["他一直在学习。(Tā yīzhí zài xuéxí.) - Dia terus belajar.", "我一直想去北京。(Wǒ yīzhí xiǎng qù Běijīng.) - Saya selalu ingin pergi ke Beijing."]},
+                {hanzi: "游戏", pinyin: "yóuxì", indo: "permainan", examples: ["孩子们在     游戏。(Háizimen zài wán yóuxì.) - Anak-anak sedang bermain game.", "这个游戏很有意思。(Zhège yóuxì hěn yǒu yìsi.) - Permainan ini sangat menarik."]},
+                {hanzi: "作业", pinyin: "zuòyè", indo: "tugas/pr", examples: ["我要做作业。(Wǒ yào zuò zuòyè.) - Saya harus mengerjakan PR.", "今天的作业很多。(Jīntiān de zuòyè hěn duō.) - PR hari ini banyak sekali."]},
+                {hanzi: "着急", pinyin: "zháojí", indo: "cemas/khawatir", examples: ["别着急，慢慢来。(Bié zháojí, màn man lái.) - Jangan khawatir, pelan-pelan saja.", "妈妈很着急。(Māma hěn zháojí.) - Ibu sangat cemas."]},
+                {hanzi: "复   ", pinyin: "fùxí", indo: "mengulang", examples: ["我在复习汉语。(Wǒ zài fùxí Hànyǔ.) - Saya sedang mengulang pelajaran bahasa Mandarin.", "考试前要好好复习。(Kǎoshì qián yào hǎohao fùxí.) - Sebelum ujian harus mengulang dengan baik."]},
+                {hanzi: "南方", pinyin: "nánfāng", indo: "(bagian) selatan", examples: ["他家在南方。(Tā jiā zài nánfāng.) - Rumahnya di bagian selatan.", "南方的   气很热。(Nánfāng de tiānqì hěn rè.) - Cuaca di selatan sangat panas."]},
+                {hanzi: "北方", pinyin: "běifāng", indo: "(bagian) utara", examples: ["北方冬天很冷。(Běifāng dōngtiān hěn lěng.) - Musim dingin di utara sangat dingin.", "我来自北方。(Wǒ láizì běifāng.) - Saya berasal dari utara."]},
+                {hanzi: "面包", pinyin: "miànbāo", indo: "roti", examples: ["早上我吃面包。(Zǎoshang wǒ chī miànbāo.) - Pagi saya makan roti.", "这个面包很好吃    (Zhège miànbāo hěn hǎochī.) - Roti ini sangat enak."]},
+                {hanzi: "带", pinyin: "dài", indo: "membawa", examples: ["请带上你的书。(Qǐng dài shàng nǐ de shū.) - Tolong bawa bukumu.", "我带了一些水果。(Wǒ dài le yìxiē shuǐguǒ.) - Saya membawa beberapa buah."]},
+                {hanzi: "地图", pinyin: "dìtú", indo: "peta", examples: ["我需要一张地图。(Wǒ xūyào yì zhāng d   tú.) - Saya memerlukan sebuah peta.", "看地图找路。(Kàn dìtú zhǎo lù.) - Lihat peta untuk mencari jalan."]},
+                {hanzi: "搬", pinyin: "bān", indo: "pindah/memindahkan", examples: ["我要搬家了。(Wǒ yào bānjiā le.) - Saya akan pindah rumah.", "请  我搬这个桌子。(Qǐng bāng wǒ bān zhège zhuōzi.) - Tolong bantu saya memindahkan meja ini."]}
+            ],
+            2: [
+                {hanzi: "腿", pinyin: "tuǐ", indo: "(lutut)kaki", examples: ["我的腿很疼。(Wǒ de tuǐ hěn téng.) - Kaki saya sangat sakit.", "他的腿很长。(Tā de tuǐ hěn cháng.) - Kakinya sangat panjang."]},
+                {hanzi: "疼", pinyin: "téng", indo: "sakit", examples: ["头疼。(Tóu téng.) - Sakit kepala.", "哪里疼？(Nǎlǐ téng?) - Mana yang sakit?"]},
+                {hanzi: "脚", pinyin: "jiǎo", indo: "kaki", examples: ["我的脚很大。(Wǒ de jiǎo hěn dà.) - Kaki saya besar.", "他的脚受伤了。(Tā de jiǎo shòushāng le.) - Kakinya terluka."]},
+                {hanzi: "树", pinyin: "shù", indo: "pohon", examples: ["这棵树很高。(Zhè kē shù hěn gāo.) - Pohon ini sangat tinggi.", "公园  有很多树。(Gōngyuán lǐ yǒu hěn duō shù.) - Di taman ada banyak pohon."]},
+                {hanzi: "容易", pinyin: "róngyì", indo: "mudah", examples: ["这个很容易。(Zhège hěn róngyì.) - Ini sangat mudah.", "汉语不容易学。(Hànyǔ bù róngyì xué.) - Bahasa Mandarin tidak mudah dipelajari."]},
+                {hanzi: "难", pinyin: "nán", indo: "sulit/susah", examples: ["这个问题很难。(Zhège wèntí hěn nán.) - Masalah ini sangat sulit.", "考试不难。(Kǎoshì bù nán.) - Ujian tidak susah."]},
+                {hanzi: "太太", pinyin: "tàitai", indo: "nyonya/istri", examples: ["这是我太太。(Zhè shì wǒ tàitai.) - Ini istri saya.", "王太太很漂亮。(Wáng tàitai hěn piàoliang.) - Nyonya Wang sangat cantik."]},
+                {hanzi: "秘书", pinyin: "mìshū", indo: "sekretaris", examples: ["她是秘书。(Tā shì mìshū.) - Dia adalah sekretaris.", "秘书很忙。(Mìshū hěn máng.) - Sekretaris sangat sibuk."]},
+                {hanzi: "经理", pinyin: "jīnglǐ", indo: "menejer", examples: ["他是经理。(Tā shì jīnglǐ.) - Dia adalah manajer.", "经理在开会。(Jīnglǐ zài kāihuì.) - Manajer sedang rapat."]},
+                {hanzi: "办公室", pinyin: "bàngōngshì", indo: "kantor", examples: ["我在办公室工作。(Wǒ zài bàngōngshì gōngzuò.) - Saya bekerja di kantor.", "办公室很大。(Bàngōngshì hěn dà.) - Kantornya sangat besar."]},
+                {hanzi: "辆", pinyin: "liàng", indo: "satuan u/kendaraan", examples: ["一辆车。(Yí liàng chē.) - Satu mobil.", "我有两辆自行车。(Wǒ yǒu liǎng liàng zìxíngchē.) - Saya punya dua sepeda."]},
+                {hanzi: "楼", pinyin: "lóu", indo: "gedung/tingkat", examples: ["这栋楼很高。(Zhè dòng lóu hěn gāo.) - Gedung ini sangat tinggi.", "我住在三楼。(Wǒ zhù zài sān lóu.) - Saya tinggal di lantai tiga."]},
+                {hanzi: "把", pinyin: "bǎ", indo: "partikel diikuti obj", examples: ["把书给我。(Bǎ shū gěi wǒ.) - Berikan buku itu kepada saya.", "我把门关上了。(Wǒ bǎ mén guān shàng le.) - Saya menutup pintunya."]},
+                {hanzi: "伞", pinyin: "sǎn", indo: "payung", examples: ["带把伞吧。(Dài bǎ sǎn ba.) - Bawa payung ya.", "我的伞在哪里？(Wǒ de sǎn zài nǎlǐ?) - Dimana payung saya?"]},
+                {hanzi: "胖", pinyin: "pàng", indo: "gemuk", examples: ["他有点儿胖。(Tā yǒudi  nr pàng.) - Dia agak gemuk.", "我不想变胖。(Wǒ bù xiǎng biàn pàng.) - Saya tidak ingin menjadi gemuk."]},
+                {hanzi: "其实", pinyin: "qíshí", indo: "sebenarnya", examples: ["其实我不喜欢。(Qíshí wǒ bù xǐhuan.) - Sebenarnya saya tidak suka.", "其实很简单。(Qíshí hěn jiǎndān.) - Sebenarnya sangat sederhana."]},
+                {hanzi: "瘦", pinyin: "shòu", indo: "kurus", examples: ["她很瘦。(Tā hěn shòu.) - Dia sangat kurus.", "我想变瘦。(Wǒ xiǎng biàn shòu.) - Saya ingin menjadi kurus."]}
+            ],
+            3: [
+                {hanzi: "还是", pinyin: "háishì", indo: "atau/masih", examples: ["你喝茶还是咖啡？(Nǐ hē chá háishì kāfēi?) - Kamu minum teh atau kopi?", "他还是不明白。(Tā háishì bù míngbai.) - Dia masih tidak mengerti."]},
+                {hanzi: "爬山", pinyin: "pá shān", indo: "mendaki gunung", examples: ["周末去爬山吧。(Zhōumò qù páshān ba.) - Akhir pekan pergi mendaki gunung yuk.", "我喜欢爬山。(Wǒ xǐhuan páshān.) - Saya suka mendaki gunung."]},
+                {hanzi: "小心", pinyin: "xiǎoxīn", indo: "hati-hati", examples: ["小心点儿！(Xiǎoxīn diǎnr!) - Hati-hati!", "开车要小心。(Kāichē yào xiǎoxīn.) - Menyetir harus hati-hati."]},
+                {hanzi: "条", pinyin: "tiáo", indo: "satuan untuk rok/celana", examples: ["一条裤子。(Yì tiáo kùzi.) - Satu celana.", "我买了两条裙子。(Wǒ mǎi le liǎng tiáo qúnzi.) - Saya membeli dua rok."]},
+                {hanzi: "裤子", pinyin: "kùzi", indo: "celana", examples: ["这条裤子很贵。(Zhè tiáo kùzi hěn guì.) - Celana ini sangat mahal.", "我要买裤子。(Wǒ yào mǎi kùzi.) - Saya ingin membeli celana."]},
+                {hanzi: "记得", pinyin: "jìde", indo: "ingat", examples: ["我记得你。(Wǒ jìde nǐ.) - Saya ingat kamu.", "你记得带书吗？(Nǐ jìde dài shū ma?) - Apakah kamu ingat membawa buku?"]},
+                {hanzi: "衬衫", pinyin: "chènshān", indo: "kemeja", examples: ["他穿着白衬衫。(Tā chuānzhe bái chènshān.) - Dia memakai kemeja putih.", "这件衬衫很好看。(Zhè jiàn chènshān hěn hǎokàn.) - Kemeja ini sangat bagus."]},
+                {hanzi: "元", pinyin: "yuán", indo: "mata uang China", examples: ["十元钱。(Shí yuán qián.) - Sepuluh yuan.", "这本书五十元。(Zhè běn shū wǔshí yuán.) - Buku ini lima puluh yuan."]},
+                {hanzi: "新鲜", pinyin: "xīnxiān", indo: "segar", examples: ["这些水果很新鲜。(Zhèxiē shuǐguǒ hěn xīnxiān.) - Buah-buahan ini sangat segar.", "空气很新鲜。(Kōngqì hěn xīnxiān.) - Udaranya sangat segar."]},
+                {hanzi: "甜", pinyin: "tián", indo: "manis", examples: ["这个蛋糕很甜。(Zhège dàngāo hěn tián.) - Kue ini sangat manis.", "西瓜很甜。(Xīguā hěn tián.) - Semangka sangat manis."]},
+                {hanzi: "只", pinyin: "zhǐ", indo: "hanya", examples: ["只有一个。(Zhǐyǒu yí gè.) - Hanya ada satu.", "我只喝水。(Wǒ zhǐ hē shuǐ.) - Saya hanya minum air."]},
+                {hanzi: "放", pinyin: "fàng", indo: "meletakkan", examples: ["把书放在桌子上。(Bǎ shū fàng zài zhuōzi shàng.) - Letakkan buku di atas meja.", "我把包放在这  。(W   bǎ bāo fàng zài zhèlǐ.) - Saya meletakkan tas di sini."]},
+                {hanzi: "饮料", pinyin: "yǐnliào", indo: "minuman", examples: ["你想喝什么饮料？(Nǐ xiǎng hē shénme yǐnliào?) - Kamu ingin minum minuman apa?", "冰箱里有饮料。(Bīngxiāng lǐ yǒu yǐnliào.) - Di kulkas ada minuman."]},
+                {hanzi: "或者", pinyin: "huòzhe", indo: "atau", examples: ["今天或者明天都可以。(Jīntiān huòzhě míngtiān dōu kěyǐ.) - Hari ini atau besok boleh.", "你可以坐车或者走路。(Nǐ kěyǐ zuò chē huòzhě zǒulù.) - Kamu bisa naik kendaraan atau jalan kaki."]},
+                {hanzi: "舒服", pinyin: "shūfu", indo: "nyaman", examples: ["这个沙发很舒服。(Zhège shāfā hěn shūfu.) - Sofa ini sangat nyaman.", "我不舒服。(Wǒ bù shūfu.) - Saya tidak enak badan."]},
+                {hanzi: "花", pinyin: "huā", indo: "bunga/menghabiskan", examples: ["这朵花很漂亮。(Zhè duǒ huā hěn piàoliang.) - Bunga ini sangat cantik.", "我花了很多钱。(Wǒ huā le hěn duō qián.) - Saya menghabiskan banyak uang."]},
+                {hanzi: "绿", pinyin: "lǜ", indo: "hijau", examples: ["绿色的树。(Lǜsè de shù.) - Pohon hijau.", "我喜欢绿茶。(Wǒ xǐhuan lǜchá.) - Saya suka teh hijau."]}
+            ],
+            4: [
+                {hanzi: "比赛", pinyin: "bǐsài", indo: "lomba/pertandingan", examples: ["明天有足球     。(M  ngtiān yǒu zúqiú bǐsài.) - Besok ada pertandingan sepak bola.", "他参加了比赛。(Tā cānjiā le bǐsài.) - Dia mengikuti lomba."]},
+                {hanzi: "照片", pinyin: "zhàopiàn", indo: "foto/gambar", examples: ["这张照片很好看。(Zhè zhāng zhàopiàn hěn hǎokàn.) - Foto ini sangat bagus.", "我们拍张照片吧。(Wǒmen pāi zhāng zhàopiàn ba.) - Mari kita foto."]},
+                {hanzi: "年级", pinyin: "niánjí", indo: "tingkatan", examples: ["我   三年级。(Wǒ zài sān niánjí.) - Saya di kelas tiga.", "他是几年级的学生？(Tā shì jǐ niánjí de xuésheng?) - Dia siswa tingkat berapa?"]},
+                {hanzi: "又", pinyin: "yòu", indo: "lagi", examples: ["他又迟到了。(Tā yòu chídào le.) - Dia terlambat lagi.", "又下雨了。(Yòu xiàyǔ le.) - Hujan lagi."]},
+                {hanzi: "马可", pinyin: "mǎ kě", indo: "marco", examples: ["马可是我的朋友。(Mǎkě shì wǒ de péngyou.) - Marco adalah teman saya.", "马可会说汉语。(Mǎkě huì shuō Hànyǔ.) - Marco bisa berbicara bahasa Mandarin."]},
+                {hanzi: "聪明", pinyin: "cōngmíng", indo: "pintar", examples: ["这个孩子很聪明。(Zhège háizi hěn cōngmíng.) - Anak ini sangat pintar.", "你真聪明！(Nǐ zhēn cōngmíng!) - Kamu benar-benar pintar!"]},
+                {hanzi: "热情", pinyin: "rèqíng", indo: "ramah dan antusias", examples: ["他很热情。(Tā hěn rèqíng.) - Dia sangat ramah.", "中国人很热情。(Zhōngguó rén hěn rèqíng.) - Orang China sangat ramah."]},
+                {hanzi: "努力", pinyin: "nǔlì", indo: "bekerja keras/rajin", examples: ["他学习很努力。(Tā xuéxí hěn nǔlì.) - Dia belajar sangat rajin.", "我要努力工作。(Wǒ yào nǔlì gōngzuò.) - Saya harus bekerja keras."]},
+                {hanzi: "总是", pinyin: "zǒngshì", indo: "selalu", examples: ["他总是迟到。(Tā zǒngshì chídào.) - Dia selalu terlambat.", "我总是忘记。(Wǒ zǒngshì wàngjì.) - Saya selalu lupa."]},
+                {hanzi: "回答", pinyin: "huídá", indo: "menjawab", examples: ["请回答问题。(Qǐng huídá wèntí.) - Silakan menjawab pertanyaan.", "他回答得很好。(Tā huídá de hěn hǎo.) - Dia menjawab dengan sangat baik."]},
+                {hanzi: "站", pinyin: "zhàn", indo: "berdiri", examples: ["请站起来。(Qǐng zhàn qǐlái.) - Silakan berdiri.", "他站在那里。(Tā zh  n zài nàlǐ.) - Dia berdiri di sana."]},
+                {hanzi: "饿", pinyin: "è", indo: "lapar", examples: ["我很饿。(Wǒ hěn è.) - Saya sangat lapar.", "你饿不饿？(Nǐ è bu è?) - Apakah kamu lapar?"]},
+                {hanzi: "超市", pinyin: "chāoshì", indo: "supermarket", examples: ["我去超市买东西。(Wǒ qù chāoshì mǎi dōngxi.) - Saya pergi ke supermarket membeli barang.", "超市在哪里？(Chāoshì zài nǎlǐ?) - Dimana supermarket?"]},
+                {hanzi: "蛋糕", pinyin: "dàngāo", indo: "kue", examples: ["生日蛋糕很好吃。(Shēngrì dàngāo hěn hǎochī.) - Kue ulang tahun sangat enak.", "我喜欢吃蛋糕。(Wǒ xǐhuan chī dàngāo.) - Saya suka makan kue."]},
+                {hanzi: "年轻", pinyin: "niánqīng", indo: "muda belia", examples: ["她很年轻。(Tā hěn niánqīng.) - Dia sangat muda.", "年轻人要努力。(Niánqīng rén yào nǔlì.) - Orang muda harus bekerja keras."]},
+                {hanzi: "认真", pinyin: "rènzhēn", indo: "serius", examples: ["他学习很认真。(Tā xuéxí hěn rènzhēn.) - Dia belajar dengan sangat serius.", "工作要认真。(Gōngzuò yào rènzhēn.) - Bekerja harus serius."]},
+                {hanzi: "客人", pinyin: "kè rén", indo: "tamu", examples: ["家里来了客人。(Jiā lǐ lái le kèren.) - Ada tamu yang datang ke rumah.", "欢迎客人！(Huānyíng kèren!) - Selamat datang tamu!"]}
+            ],
+            5: [
+                {hanzi: "发烧", pinyin: "fāshāo", indo: "demam", examples: ["我发烧了。(Wǒ fāshāo le.) - Saya demam.", "他发烧很严重。(Tā fāshāo hěn yánzhòng.) - Demamnya sangat parah."]},
+                {hanzi: "为", pinyin: "wèi", indo: "demi/untuk", examples: ["为了你。(Wèile nǐ.) - Demi kamu.", "我为他高兴。(Wǒ wèi tā gāoxìng.) - Saya senang untuk dia."]},
+                {hanzi: "照顾", pinyin: "zhàogù", indo: "menjaga/merawat", examples: ["妈妈照顾我。(Māma zhàogù wǒ.) - Ibu merawat saya.", "请照顾好自己。(Qǐng zhàogù hǎo zìjǐ.) - Tolong jaga dirimu baik-baik."]},
+                {hanzi: "用", pinyin: "yòng", indo: "memakai/menggunakan", examples: ["我用筷子吃饭。(Wǒ yòng kuàizi chīfàn.) - Saya makan menggunakan sumpit.", "可以用手机吗？(Kěyǐ yòng sh  ujī ma?) - Boleh menggunakan handphone?"]},
+                {hanzi: "感冒", pinyin: "gǎnmào", indo: "masuk angin/flu", examples: ["我感冒了。(Wǒ gǎnmào le.) - Saya masuk angin.", "感冒要多喝水。(Gǎnmào yào duō hē shuǐ.) - Kalau flu harus banyak minum air."]},
+                {hanzi: "季节", pinyin: "jìjié", indo: "musim", examples: ["你喜欢什么季节？(Nǐ xǐhuan shénme jìjié?) - Kamu suka musim apa?", "一年有四个季节。(Yì nián yǒu sì gè jìjié.) - Satu tahun ada empat musim."]},
+                {hanzi: "当然", pinyin: "dāngrán", indo: "tentu saja/pastinya", examples: ["当然可以！(Dāngrán kěyǐ!) - Tentu saja boleh!", "你会说汉语吗？当然！(Nǐ huì shuō Hànyǔ ma? Dāngrán!) - Apakah kamu bisa berbicara bahasa Mandarin? Tentu saja!"]},
+                {hanzi: "春天", pinyin: "chūntiān", indo: "musim semi", examples: ["春天很美。(Chūntiān hěn měi.) - Musim semi sangat indah.", "春天来了。(Chūntiān lái le.) - Musim semi telah tiba."]},
+                {hanzi: "草", pinyin: "cǎo", indo: "rumput", examples: ["草地上有很多花。(Cǎodì shàng yǒu hěn duō huā.) - Di padang rumput ada banyak bunga.", "绿色的草。(Lǜsè de cǎo.) - Rumput hijau."]},
+                {hanzi: "夏天", pinyin: "xiàtiān", indo: "musim panas", examples: ["夏天很热。(Xiàtiān hěn rè.) - Musim panas sangat panas.", "我  欢夏天。(Wǒ xǐhuan xiàtiān.) - Saya suka musim panas."]},
+                {hanzi: "裙子", pinyin: "qúnzi", indo: "gaun/rok", examples: ["她穿着红裙子。(Tā chuānzhe hóng qúnzi.) - Dia memakai rok merah.", "这   裙子很漂亮。(Zhè tiáo qúnzi hěn piàoliang.) - Rok ini sangat cantik."]},
+                {hanzi: "最近", pinyin: "zuìjìn", indo: "belakangan ini/baru-baru ini", examples: ["最近很忙。(Zuìjìn hěn máng.) - Belakangan ini sangat sibuk.", "你最近好吗？(Nǐ zuìjìn hǎo ma?) - Bagaimana kabarmu akhir-akhir ini?"]},
+                {hanzi: "越", pinyin: "yuè", indo: "semakin", examples: ["越来越好。(Yuè lái yuè hǎo.) - Semakin lama semakin baik.", "天气越来越   。(Tiānqì yuè lái yuè lěng.) - Cuaca semakin dingin."]}
+            ],
+            6: [
+                {hanzi: "眼睛", pinyin: "yǎnjīng", indo: "mata", examples: ["她的眼睛很大。(Tā de yǎnjīng hěn dà.) - Matanya sangat besar.", "我的眼睛疼。(Wǒ de yǎnjīng téng.) - Mata saya sakit."]},
+                {hanzi: "突然", pinyin: "tūrán", indo: "tiba-tiba", examples: ["天气突然变冷了。(Tiānqì tūrán biàn lěng le.) - Cuaca tiba-tiba menjadi dingin.", "他突然来了。(Tā tūrán lái le.) - Dia tiba-tiba datang."]},
+                {hanzi: "离开", pinyin: "líkāi", indo: "meninggalkan", examples: ["我要离开了。(Wǒ yào líkāi le.) - Saya harus pergi.", "他离开北京了。(Tā líkāi Běijīng le.) - Dia meninggalkan Beijing."]},
+                {hanzi: "清楚", pinyin: "qīngchǔ", indo: "jelas", examples: ["我说得很清楚。(Wǒ shuō de hěn qīngchǔ.) - Saya berbicara dengan sangat jelas.", "你听清楚了吗？(Nǐ tīng qīngchǔ le ma?) - Apakah kamu mendengar dengan jelas?"]},
+                {hanzi: "刚才", pinyin: "gāngcái", indo: "tadi/barusan", examples: ["刚才你在哪里？(Gāngcái nǐ zài nǎlǐ?) - Tadi kamu di mana?", "他刚才来了。(Tā gāngcái lái le.) - Dia baru saja datang."]},
+                {hanzi: "帮忙", pinyin: "bāngmáng", indo: "menolong/membantu", examples: ["请帮忙一下。(Qǐng bāngmáng yíxià.) - Tolong bantu sebentar.", "谢谢你的帮忙。(Xièxiè nǐ de bāngmáng.) - Terima kasih atas bantuanmu."]},
+                {hanzi: "特别", pinyin: "tèbié", indo: "berbeda/sangat", examples: ["这个很特别。(Zhège hěn tèbié.) - Ini sangat berbeda.", "我特别喜欢中国菜。(Wǒ tèbié xǐhuān Zhōngguó cài.) - Saya sangat suka masakan China."]},
+                {hanzi: "讲", pinyin: "jiǎng", indo: "menjelaskan", examples: ["老师在讲课。(Lǎoshī zài jiǎng kè.) - Guru sedang menjelaskan pelajaran.", "请你讲一下。(Qǐng nǐ jiǎng yíxià.) - Tolong jelaskan sebentar."]},
+                {hanzi: "明白", pinyin: "míngbái", indo: "mengerti/jelas", examples: ["我明白了。(Wǒ míngbái le.) - Saya mengerti.", "你明白我的意思吗   (Nǐ míngbái wǒ de yìsi ma?) - Apakah kamu mengerti maksud saya?"]},
+                {hanzi: "锻炼", pinyin: "duànliàn", indo: "latihan fisik", examples: ["我每天锻炼身体。(Wǒ měitiān duànliàn shēntǐ.) - Saya berlatih fisik setiap hari.", "锻炼对健康很好。(Duànliàn duì jiànkāng hěn hǎo.) - Latihan fisik sangat baik untuk kesehatan."]},
+                {hanzi: "音乐", pinyin: "yīnyuè", indo: "musik", examples: ["我喜欢听音乐。(Wǒ xǐhuān tīng yīnyuè.) - Saya suka mendengarkan musik.", "这首音乐很好听。(Zhè shǒu yīnyuè hěn hǎotīng.) - Musik ini sangat enak didengar."]},
+                {hanzi: "公园", pinyin: "gōngyuán", indo: "taman", examples: ["我们去公园吧。(Wǒmen qù gōngyuán ba.) - Mari kita pergi ke taman.", "公园里有很多人。(Gōngyuán lǐ yǒu hěn duō rén.) - Di taman ada banyak orang."]},
+                {hanzi: "聊天儿", pinyin: "liáotiānr", indo: "ngobrol/bincang", examples: ["我们一起聊天吧。(Wǒmen yìqǐ liáotiān ba.) - Mari kita ngobrol bersama.", "我喜欢跟朋友聊天。(Wǒ xǐhuān gēn péngyǒu liáotiān.) - Saya suka ngobrol dengan teman."]},
+                {hanzi: "睡觉", pinyin: "shuìjiào", indo: "tidur", examples: ["我要去睡觉了。(Wǒ yào qù shuìjiào le.) - Saya akan tidur.", "晚上十点睡觉。(Wǎnshàng shí diǎn shuìjiào.) - Tidur jam sepuluh malam."]},
+                {hanzi: "更", pinyin: "gēng", indo: "makin/semakin", examples: ["天气更冷了。(Tiānqì gēng lěng le.) - Cuaca semakin dingin.", "这个更好。(Zhège gēng hǎo.) - Ini lebih baik."]}
+            ],
+            7: [
+                {hanzi: "同事", pinyin: "tóngshì", indo: "rekan", examples: ["他是我的同事。(Tā shì wǒ de tóngshì.) - Dia adalah rekan kerja saya.", "我跟同事一起吃饭。(Wǒ gēn tóngshì yìqǐ chīfàn.) - Saya makan bersama rekan kerja."]},
+                {hanzi: "以前", pinyin: "yǐqián", indo: "dulu/sebelumnya", examples: ["以前我住在上海。(Yǐqián wǒ zhù zài Shànghǎi.) - Dulu saya tinggal di Shanghai.", "你以前见过他吗？(Nǐ yǐqián jiàn guò tā ma?) - Apakah kamu pernah bertemu dia sebelumnya?"]},
+                {hanzi: "银行", pinyin: "yínháng", indo: "bank", examples: ["我要去银行。(Wǒ yào qù yínháng.) - Saya akan pergi ke bank.", "银行在哪里？(Yínháng zài nǎlǐ?) - Di mana bank?"]},
+                {hanzi: "久", pinyin: "jiǔ", indo: "lama", examples: ["好久不见！(Hǎo jiǔ bù jiàn!) - Lama tidak bertemu!", "你等了多久？(Nǐ děng le duō jiǔ?) - Kamu sudah menunggu berapa lama?"]},
+                {hanzi: "感兴趣", pinyin: "gǎnxīngqù", indo: "tertarik", examples: ["我对音乐很感兴趣。(Wǒ duì yīnyuè hěn gǎnxīngqù.) - Saya sangat tertarik pada musik.", "你对什么感兴趣？(Nǐ duì shénme gǎnxīngqù?) - Kamu tertarik pada apa?"]},
+                {hanzi: "结婚", pinyin: "jiéhūn", indo: "menikah", examples: ["他们结婚了。(Tāmen jiéhūn le.) - Mereka menikah.", "你什么时候结婚？(Nǐ shénme shíhòu jiéhūn?) - Kapan kamu menikah?"]},
+                {hanzi: "欢迎", pinyin: "huānyíng", indo: "menyambut", examples: ["欢迎你！(Huānyíng nǐ!) - Selamat datang!", "欢迎来中国。(Huānyíng lái Zhōngguó.) - Selamat datang di China."]},
+                {hanzi: "   到", pinyin: "chídào", indo: "terlambat", examples: ["对不起，我迟到了  (Duìbùqǐ, wǒ chídào le.) - Maaf, saya terlambat.", "不要迟到。(Búyào chídào.) - Jangan terlambat."]},
+                {hanzi: "半", pinyin: "bàn", indo: "setengah (jam)", examples: ["三点半。(Sān diǎn bàn.) - Jam setengah empat.", "我等了半个小时。(Wǒ děng le bàn gè xiǎoshí.) - Saya menunggu setengah jam."]},
+                {hanzi: "接", pinyin: "jiē", indo: "menjemput/menerima", examples: ["我去接你。(Wǒ qù jiē nǐ.) - Saya akan menjemputmu.", "他接电话了。(Tā jiē diànhuà le.) - Dia menerima telepon."]},
+                {hanzi: "刻", pinyin: "kè", indo: "seperempat (jam)", examples: ["三点一刻。(Sān diǎn yí kè.) - Jam tiga seperempat.", "差一刻四点。(Chà yí kè sì diǎn.) - Kurang seperempat jam empat."]},
+                {hanzi: "差", pinyin: "chà", indo: "kurang", examples: ["差十分三点。(Chà shí fēn sān diǎn.) - Kurang sepuluh menit jam tiga.", "差一点儿。(Chà yìdiǎnr.) - Kurang sedikit."]}
+            ],
+            8: [
+                {hanzi: "又", pinyin: "yòu", indo: "lagi", examples: ["他又迟到了。(Tā yòu chídào le.) - Dia terlambat lagi.", "又下雨了。(Yòu xiàyǔ le.) - Hujan lagi."]},
+                {hanzi: "满意", pinyin: "mǎnyì", indo: "puas", examples: ["我很   意。(Wǒ hěn mǎnyì.) - Saya sangat puas.", "你满意吗？(Nǐ mǎnyì ma?) - Apakah kamu puas?"]},
+                {hanzi: "电梯", pinyin: "diàntī", indo: "eskavator/lift", examples: ["坐电梯上去。(Zuò diàntī shàngqù.) - Naik lift ke atas.", "电梯坏了。(Diàntī huài le.) - Lift rusak."]},
+                {hanzi: "层", pinyin: "céng", indo: "tingkatan (lantai)", examples: ["我住在五层。(Wǒ zhù zài wǔ céng.) - Saya tinggal di lantai lima.", "这栋楼有十层。(Zhè dòng lóu yǒu shí céng.) - Gedung ini ada sepuluh lantai."]},
+                {hanzi: "害怕", pinyin: "hàipà", indo: "takut", examples: ["我不害怕。(Wǒ bú hàipà.) - Saya tidak takut.", "他害怕狗。(Tā hàipà gǒu.) - Dia takut anjing."]},
+                {hanzi: "熊猫", pinyin: "xióngmāo", indo: "panda", examples: ["熊猫很可爱。(Xióngmāo hěn kě'ài.) - Panda sangat lucu.", "我想看熊猫。(Wǒ xiǎng kàn xióngmāo.) - Saya ingin melihat panda."]},
+                {hanzi: "见面", pinyin: "jiànmiàn", indo: "bertemu", examples: ["我们明天见面吧。(Wǒmen míngtiān jiànmiàn ba.) - Mari kita bertemu besok.", "很高兴见面。(Hěn gāoxìng jiànmiàn.) - Senang bertemu."]},
+                {hanzi: "安静", pinyin: "ānjìng", indo: "tenang/diam/sunyi", examples: ["这里很安静。(Zhèlǐ hěn ānjìng.) - Di sini sangat tenang.", "请安静！(Qǐng ānjìng!) - Tolong diam!"]},
+                {hanzi: "可乐", pinyin: "kělè", indo: "cola/minuman bersoda", examples: ["我想喝可乐。(Wǒ xiǎng hē kělè.) - Saya ingin minum cola.", "可乐很好喝。(Kělè hěn hǎohē.) - Cola sangat enak diminum."]},
+                {hanzi: "一会儿", pinyin: "yīhuìr", indo: "sebentar", examples: ["等一会儿。(Děng yīhuìr.) - Tunggu sebentar.", "一会儿见。(Yīhuìr jiàn.) - Sampai jumpa sebentar lagi."]},
+                {hanzi: "马上", pinyin: "mǎshang", indo: "segera", examples: ["我马上来。(Wǒ mǎshàng lái.) - Saya segera datang.", "马上就好。(Mǎshàng jiù hǎo.) - Segera selesai."]},
+                {hanzi: "洗手间", pinyin: "xǐshǒujiān", indo: "kamar kecil", examples: ["洗手间在哪里？(Xǐshǒujiān zài nǎlǐ?) - Di mana kamar kecil?", "我去洗手间。(Wǒ qù xǐshǒujiān.) - Saya pergi ke kamar kecil."]},
+                {hanzi: "老", pinyin: "lǎo", indo: "tua", examples: ["他很老了。(Tā hěn lǎo le.) - Dia sudah tua.", "老人要照顾。(Lǎorén yào zhàogù.) - Orang tua perlu dirawat."]},
+                {hanzi: "几乎", pinyin: "jīhū", indo: "hampir", examples: ["几乎每天。(Jīhū měitiān.) - Hampir setiap hari.", "我几乎忘了。(Wǒ jīhū wàng le.) - Saya hampir lupa."]},
+                {hanzi: "变化", pinyin: "biànhuà", indo: "berubah/perubahan", examples: ["   气变化很大。(Tiānqì biànhuà hěn dà.) - Perubahan cuaca sangat besar.", "他变化了很多。(Tā biànhuà le hěn duō.) - Dia berubah banyak."]},
+                {hanzi: "健康", pinyin: "jiànkāng", indo: "sehat", examples: ["身体健康。(Shēntǐ jiànkāng.) - Tubuh sehat.", "祝你健康！(Zhù nǐ jiànkāng!) - Semoga sehat!"]},
+                {hanzi: "重要", pinyin: "zhòngyào", indo: "penting", examples: ["这很重要。(Zhè hěn zhòngyào.) - Ini sangat penting.", "健康最重要。(Jiànkāng zuì zhòngyào.) - Kesehatan paling penting."]}
+            ],
+            9: [
+                {hanzi: "中文", pinyin: "zhōngwén", indo: "bahasa Mandarin", examples: ["我学中文。(Wǒ xué zhōngwén.) - Saya belajar bahasa Mandarin.", "中文很难。(Zhōngwén hěn nán.) - Bahasa Mandarin sangat sulit."]},
+                {hanzi: "班", pinyin: "bān", indo: "kelas", examples: ["我在一班。(Wǒ zài yī bān.) - Saya di kelas satu.", "我们班有二十个学生。(Wǒmen bān yǒu èrshí gè xuésheng.) - Kelas kami ada dua puluh siswa."]},
+                {hanzi: "一样", pinyin: "yīyàng", indo: "sama/serupa", examples: ["我们一样。(Wǒmen yīyàng.) - Kami sama.", "这两个一样吗？(Zhè liǎng gè yīyàng ma?) - Apakah dua ini sama?"]},
+                {hanzi: "大山", pinyin: "dà shān", indo: "nama orang/gunung besar", examples: ["大山是我的朋友。(Dàshān shì wǒ de péngyǒu.) - Dashan adalah teman saya.", "那座大山很高。(Nà zuò dàshān hěn gāo.) - Gunung besar itu sangat tinggi."]},
+                {hanzi: "李静", pinyin: "lǐ jìng", indo: "nama orang", examples: ["李静是老师。(Lǐ Jìng shì lǎoshī.) - Li Jing adalah guru.", "你认识李静吗？(Nǐ rènshi Lǐ Jìng ma?) - Apakah kamu kenal Li Jing?"]},
+                {hanzi: "最后", pinyin: "zuìhòu", indo: "paling akhir/terakhir", examples: ["最后一个。(Zuìhòu yí gè.) - Yang terakhir.", "最后我们赢了。(Zuìhòu wǒmen yíng le.) - Akhirnya kami menang."]},
+                {hanzi: "放心", pinyin: "fàngxīn", indo: "tenang/tidak perlu cemas", examples: ["你放心吧。(Nǐ fàngxīn ba.) - Kamu tenang saja.", "请放心。(Qǐng fàngxīn.) - Tolong tenang."]},
+                {hanzi: "一定", pinyin: "yīdìng", indo: "pasti", examples: ["我一定来。(Wǒ yīdìng lái.) - Saya pasti datang.", "他一定会成功。(Tā yīdìng huì chénggōng.) - Dia pasti akan berhasil."]},
+                {hanzi: "担心", pinyin: "dānxīn", indo: "khawatir/cemas", examples: ["别担心。(Bié dānxīn.) - Jangan khawatir.", "妈妈很担心我。(Māma hěn dānxīn wǒ.) - Ibu sangat khawatir pada saya."]},
+                {hanzi: "比较", pinyin: "bǐjiào", indo: "lebih/membandingkan", examples: ["这个比较好。(Zhège bǐjiào hǎo.) - Ini lebih baik.", "我们比较一下。(Wǒmen bǐjiào yíxià.) - Mari kita bandingkan."]},
+                {hanzi: "了解", pinyin: "liǎojiě", indo: "memahami", examples: ["我了解你。(Wǒ liǎojiě nǐ.) - Saya memahami kamu.", "他不了解情况。(Tā bù liǎojiě qíngkuàng.) - Dia tidak memahami situasi."]},
+                {hanzi: "先", pinyin: "xiān", indo: "terlebih dulu/pertama-tama", examples: ["你先走吧。(Nǐ xiān zǒu ba.) - Kamu pergi duluan.", "我先吃饭。(Wǒ xiān chīfàn.) - Saya makan dulu."]},
+                {hanzi: "中间", pinyin: "zhōngjiān", indo: "tengah/diantara", examples: ["在中间。(Zài zhōngjiān.) - Di tengah.", "他坐在中间。(Tā zuò zài zhōngjiān.) - Dia duduk di tengah."]},
+                {hanzi: "参加", pinyin: "cānjiā", indo: "menghadiri/ikut serta", examples: ["我参加比赛。(Wǒ cānjiā bǐsài.) - Saya mengikuti lomba.", "你参加吗？(Nǐ cānjiā ma?) - Apakah kamu ikut?"]},
+                {hanzi: "影响", pinyin: "yǐngxiǎng", indo: "pengaruh", examples: ["这对我有影响。(Zhè duì wǒ yǒu yǐngxiǎng.) - Ini berpengaruh pada saya.", "不要影响别人。(Búyào yǐngxiǎng biérén.) - Jangan mempengaruhi orang lain."]}
+            ],
+            10: [
+                {hanzi: "个子", pinyin: "gèzi", indo: "perawakan/postur", examples: ["他个子很高。(Tā gèzi hěn gāo.) - Perawakannya sangat tinggi.", "你个子多高？(Nǐ gèzi duō gāo?) - Berapa tinggi badanmu?"]},
+                {hanzi: "矮", pinyin: "ǎi", indo: "pendek/rendah", examples: ["我个子很矮。(Wǒ gèzi hěn ǎi.) - Postur saya sangat pendek.", "这座山很矮。(Zhè zuò shān hěn ǎi.) - Gunung ini sangat rendah."]},
+                {hanzi: "历史", pinyin: "lǐshǐ", indo: "sejarah", examples: ["我喜欢历史。(Wǒ xǐhuān lǐshǐ.) - Saya suka sejarah.", "中国历史很长。(Zhōngguó lǐshǐ hěn cháng.) - Sejarah China sangat panjang."]},
+                {hanzi: "体育", pinyin: "tǐyù", indo: "olahraga", examples: ["我喜欢体育。(Wǒ xǐhuān tǐyù.) - Saya suka olahraga.", "体育课很有意思。(Tǐyù kè hěn yǒu yìsi.) - Pelajaran olahraga sangat menarik."]},
+                {hanzi: "数学", pinyin: "shùxué", indo: "matematika", examples: ["数学很难。(Shùxué hěn nán.) - Matematika sangat sulit.", "我喜欢数学。(Wǒ xǐhuān shùxué.) - Saya suka matematika."]},
+                {hanzi: "方便", pinyin: "fāngbiàn", indo: "praktis/leluasa", examples: ["这里很方便。(Zhèlǐ hěn fāngbiàn.) - Di sini sangat praktis.", "你方便吗？(Nǐ fāngbiàn ma?) - Apakah kamu leluasa?"]},
+                {hanzi: "自行车", pinyin: "zìxíngchē", indo: "sepeda", examples: ["我骑自行车。(Wǒ qí zìxíngchē.) - Saya naik sepeda.", "这是我的自行车。(Zhè shì wǒ de zìxíngchē.) - Ini sepeda saya."]},
+                {hanzi: "骑", pinyin: "qí", indo: "mengendarai", examples: ["我会骑马。(Wǒ huì qí mǎ.) - Saya bisa naik kuda.", "他在骑自行车。(Tā zài qí zìxíngchē.) - Dia sedang naik sepeda."]},
+                {hanzi: "旧", pinyin: "jiù", indo: "lama/usang", examples: ["这是旧书。(Zhè shì jiù shū.) - Ini buku lama.", "我的手机很旧。(Wǒ de shǒujī hěn jiù.) - Handphone saya sangat usang."]},
+                {hanzi: "换", pinyin: "huàn", indo: "mengganti/menukar", examples: ["我要换钱。(Wǒ yào huàn qián.) - Saya ingin menukar uang.", "换一个新的。(Huàn yí gè xīn de.) - Ganti yang baru."]},
+                {hanzi: "地方", pinyin: "dìfāng", indo: "tempat", examples: ["这是什么地方？(Zhè shì shénme dìfāng?) - Ini tempat apa?", "那个地方很远。(Nàge dìfāng hěn yuǎn.) - Tempat itu sangat jauh."]},
+                {hanzi: "中介", pinyin: "zhōngjiè", indo: "agen/makelar", examples: ["我找中介租房子。(Wǒ zhǎo zhōngjiè zū fángzi.) - Saya mencari agen untuk menyewa rumah.", "中介帮我找房子。(Zhōngjiè bāng wǒ zhǎo fángzi.) - Agen membantu saya mencari rumah."]},
+                {hanzi: "主要", pinyin: "zhǔyào", indo: "utama/pokok", examples: ["这是主要问题。(Zhè shì zhǔyào wèntí.) - Ini masalah utama.", "主要的是健康。(Zhǔyào de shì jiànkāng.) - Yang utama adalah kesehatan."]},
+                {hanzi: "环境", pinyin: "huánjīng", indo: "lingkungan", examples: ["这里环境很好。(Zhèlǐ huánjīng hěn hǎo.) - Lingkungan di sini sangat bagus.", "保护环境很重要。(Bǎohù huánjīng hěn zhòngyào.) - Melindungi lingkungan sangat penting."]},
+                {hanzi: "附近", pinyin: "fùjìn", indo: "sekitar/terdekat", examples: ["附近有超市吗？(Fùjìn yǒu chāoshì ma?) - Apakah ada supermarket di sekitar?", "我家附近有公园。(Wǒ jiā fùjìn yǒu gōngyuán.) - Di dekat rumah saya ada taman."]}
+            ]
+        };
+
+        let playerName = '';
+        let playerEmail = '';
+        let currentChapter = 0;
+        let currentMode = '';
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let timer = null;
+        let timeLeft = 10;
+
+        // Create audio context for sound effects
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playSuccessSound() {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+            oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1); // E5
+            oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2); // G5
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.4);
+        }
+        
+        function playErrorSound() {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(300, audioContext.currentTime);
+            oscillator.frequency.setValueAtTime(200, audioContext.currentTime + 0.1);
+            oscillator.frequency.setValueAtTime(150, audioContext.currentTime + 0.2);
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.3);
+        }
+
+        function startGame() {
+            playerName = document.getElementById('playerName').value.trim();
+            playerEmail = document.getElementById('playerEmail').value.trim();
+            
+            if (!playerName || !playerEmail) {
+                return;
+            }
+
+            document.getElementById('identityScreen').classList.add('hidden');
+            document.getElementById('chapterScreen').classList.remove('hidden');
+            document.getElementById('playerInfo').textContent = `学生：${playerName}`;
+        }
+
+        function selectChapter(chapter) {
+            currentChapter = chapter;
+            document.getElementById('chapterScreen').classList.add('hidden');
+            document.getElementById('modeScreen').classList.remove('hidden');
+            const chapterDisplay = chapter < 10 ? `0${chapter}` : chapter;
+            document.getElementById('playerInfo2').textContent = `学生：${playerName} | BAB ${chapterDisplay}`;
+        }
+
+        function selectMode(mode) {
+            currentMode = mode;
+            currentQuestionIndex = 0;
+            score = 0;
+            generateQuestions();
+            document.getElementById('modeScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            const chapterDisplay = currentChapter < 10 ? `0${currentChapter}` : currentChapter;
+            document.getElementById('playerInfo3').textContent = `学生：${playerName} | BAB ${chapterDisplay}`;
+            showQuestion();
+        }
+
+        function generateQuestions() {
+            const chapterVocab = vocabulary[currentChapter];
+            currentQuestions = [];
+            
+            chapterVocab.forEach(word => {
+                if (currentMode === 'id-zh') {
+                    currentQuestions.push({
+                        question: word.indo,
+                        answer: word.hanzi,
+                        examples: word.examples,
+                        type: 'id-zh'
+                    });
+                } else if (currentMode === 'zh-id') {
+                    currentQuestions.push({
+                        question: word.hanzi,
+                        answer: word.indo,
+                        examples: word.examples,
+                        type: 'zh-id'
+                    });
+                } else {
+                    const randomExample = word.examples[Math.floor(Math.random() * word.examples.length)];
+                    const sentenceParts = randomExample.split('(')[0].trim();
+                    
+                    const questionSentence = sentenceParts.replace(new RegExp(word.hanzi, 'g'), '____');
+                    
+                    currentQuestions.push({
+                        question: questionSentence,
+                        answer: word.hanzi,
+                        pinyin: word.pinyin,
+                        indo: word.indo,
+                        fullSentence: sentenceParts,
+                        originalWord: word,
+                        examples: word.examples,
+                        type: 'fill'
+                    });
+                }
+            });
+            
+            shuffleArray(currentQuestions);
+        }
+
+        function showQuestion() {
+            if (currentQuestionIndex >= currentQuestions.length) {
+                showResults();
+                return;
+            }
+
+            const question = currentQuestions[currentQuestionIndex];
+            document.getElementById('progress').textContent = `题目 ${currentQuestionIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById('score').textContent = `得分：${score}`;
+            document.getElementById('question').textContent = question.question;
+            document.getElementById('examples').classList.add('hidden');
+            document.getElementById('nextBtn').classList.add('hidden');
+            
+            const allVocab = vocabulary[currentChapter];
+            let options = [];
+            let optionObjects = [];
+            
+            if (question.type === 'id-zh') {
+                optionObjects = allVocab.map(v => ({
+                    display: v.hanzi,
+                    value: v.hanzi
+                }));
+            } else if (question.type === 'zh-id') {
+                optionObjects = allVocab.map(v => ({
+                    display: v.indo,
+                    value: v.indo
+                }));
+            } else {
+                optionObjects = allVocab.map(v => ({
+                    display: v.hanzi,
+                    value: v.hanzi
+                }));
+            }
+            
+            shuffleArray(optionObjects);
+            optionObjects = optionObjects.slice(0, 6);
+            
+            const hasCorrectAnswer = optionObjects.some(opt => opt.value === question.answer);
+            if (!hasCorrectAnswer) {
+                optionObjects[0] = {
+                    display: question.answer,
+                    value: question.answer
+                };
+                shuffleArray(optionObjects);
+            }
+            
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            optionObjects.forEach(option => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.dataset.value = option.value;
+                btn.innerHTML = `<div style="font-size: 32px;">${option.display}</div>`;
+                btn.onclick = () => checkAnswer(option.value, btn);
+                optionsContainer.appendChild(btn);
+            });
+            
+            startTimer();
+        }
+
+        function startTimer() {
+            timeLeft = 10;
+            document.getElementById('timer').textContent = `时间：${timeLeft}秒`;
+            
+            if (timer) clearInterval(timer);
+            
+            timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').textContent = `时间：${timeLeft}秒`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    const buttons = document.querySelectorAll('.option-btn');
+                    buttons.forEach(btn => btn.disabled = true);
+                    showExamples();
+                    document.getElementById('nextBtn').classList.remove('hidden');
+                }
+            }, 1000);
+        }
+
+        function checkAnswer(selected, button) {
+            clearInterval(timer);
+            const question = currentQuestions[currentQuestionIndex];
+            const buttons = document.querySelectorAll('.option-btn');
+            
+            let isCorrect = selected === question.answer;
+            
+            if (isCorrect) {
+                button.classList.add('correct');
+                score++;
+                playSuccessSound();
+            } else {
+                button.classList.add('incorrect');
+                playErrorSound();
+                buttons.forEach(btn => {
+                    if (btn.dataset.value === question.answer) {
+                        btn.classList.add('correct');
+                    }
+                });
+            }
+            
+            buttons.forEach(btn => btn.disabled = true);
+            document.getElementById('score').textContent = `得分：${score}`;
+            
+            showExamples();
+            document.getElementById('nextBtn').classList.remove('hidden');
+        }
+
+        function showExamples() {
+            const question = currentQuestions[currentQuestionIndex];
+            const examplesDiv = document.getElementById('examples');
+            examplesDiv.innerHTML = '';
+            
+            if (question.type === 'fill') {
+                const answerSection = document.createElement('div');
+                answerSection.style.cssText = 'background: #e8f5e9; padding: 20px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid #4CAF50;';
+                answerSection.innerHTML = `
+                    <h3 style="color: #4CAF50; margin-bottom: 15px;">答案：</h3>
+                    <div style="font-size: 32px; margin: 10px 0; color: #333;">${question.fullSentence}</div>
+                    <div style="font-size: 24px; margin: 10px 0; color: #666;">${question.answer} (${question.pinyin}) = ${question.indo}</div>
+                `;
+                examplesDiv.appendChild(answerSection);
+            }
+            
+            const examplesSection = document.createElement('div');
+            examplesSection.innerHTML = '<h3 style="color: #667eea; margin-bottom: 15px;">例句：</h3>';
+            
+            question.examples.forEach(example => {
+                const item = document.createElement('div');
+                item.className = 'example-item';
+                item.textContent = example;
+                examplesSection.appendChild(item);
+            });
+            
+            examplesDiv.appendChild(examplesSection);
+            examplesDiv.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            showQuestion();
+        }
+
+        function showResults() {
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+            
+            const percentage = Math.round((score / currentQuestions.length) * 100);
+            document.getElementById('playerInfo4').textContent = `学生：${playerName}`;
+            document.getElementById('finalScore').textContent = `得分：${score} / ${currentQuestions.length}`;
+            document.getElementById('finalPercentage').textContent = `正确率：${percentage}%`;
+            
+            sendEmail(percentage);
+        }
+
+        function sendEmail(percentage) {
+            const modeText = currentMode === 'id-zh' ? 'Indonesia → Hanzi' : 
+                            currentMode === 'zh-id' ? 'Hanzi → Indonesia' : 
+                            'Melengkapi Kosakata';
+            
+            const chapterDisplay = currentChapter < 10 ? `0${currentChapter}` : currentChapter;
+            const subject = `HSK 3A Quiz Result - ${playerName} - BAB ${chapterDisplay} by LCN Palembang-08994477998`;
+            const body = `
+学生姓名：${playerName}
+Email：${playerEmail}
+BAB：BAB ${chapterDisplay}
+模式：${modeText}
+得分：${score} / ${currentQuestions.length}
+正确率：${percentage}%
+
+by LCN Palembang - 08994477998
+            `;
+            
+            const mailtoLink = `mailto:lcnhsk3palembang@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.open(mailtoLink, '_blank');
+        }
+
+        function backToChapters() {
+            document.getElementById('modeScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('chapterScreen').classList.remove('hidden');
+        }
+
+        function backToModes() {
+            clearInterval(timer);
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('modeScreen').classList.remove('hidden');
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a2de6a0905e5f44',t:'MTc2Mzg3MTkwOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
